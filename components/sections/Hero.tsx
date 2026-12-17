@@ -17,43 +17,43 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden"
+      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16"
     >
-      {/* 3D Background */}
-      <div className="absolute inset-0 z-0">
+      {/* 3D scene, pushed right and dimmed so the text column stays readable */}
+      <div className="absolute inset-y-0 right-0 z-0 w-full opacity-45 lg:w-[58%] lg:opacity-80">
         <HeroScene />
       </div>
 
-      {/* Gradient overlay for text legibility */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-b from-bg-base/60 via-bg-base/40 to-bg-base" />
-      <div className="absolute inset-0 z-10 bg-gradient-to-r from-bg-base/80 via-transparent to-transparent" />
+      {/* Gradient overlays for text legibility */}
+      <div className="absolute inset-0 z-10 bg-gradient-to-r from-bg-base via-bg-base/85 to-bg-base/20" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-b from-bg-base/70 via-transparent to-bg-base" />
 
       {/* Content */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl px-6">
-        <div className="max-w-3xl">
+      <div className="relative z-20 mx-auto w-full max-w-6xl px-6">
+        <div className="max-w-2xl">
           <span className="glass-chip mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs text-accent-cyan">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-cyan opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-cyan" />
             </span>
-            Available for opportunities
+            {heroContent.availability}
           </span>
 
-          <h1 className="text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-            <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+            <span className="bg-gradient-to-r from-white via-white to-white/70 bg-clip-text text-transparent">
               {heroContent.heading}
             </span>
           </h1>
 
-          <p className="mt-4 font-mono text-lg text-accent-cyan sm:text-xl">
-            {heroContent.subheading}
+          <p className="mt-4 text-lg font-medium text-text-primary sm:text-xl">
+            {heroContent.roleLine}
           </p>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
             {heroContent.description}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <Button href={heroContent.primaryCta.href} variant="primary">
               {heroContent.primaryCta.label}
             </Button>
@@ -66,8 +66,20 @@ export default function Hero() {
             </Button>
           </div>
 
+          {/* At a glance */}
+          <dl className="mt-10 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
+            {heroContent.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-text-muted">
+                  {fact.label}
+                </dt>
+                <dd className="mt-1 text-sm text-text-primary">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+
           {/* Social links */}
-          <div className="mt-10 flex items-center gap-5">
+          <div className="mt-8 flex items-center gap-5">
             <a
               href={siteConfig.github}
               target="_blank"
@@ -76,8 +88,8 @@ export default function Hero() {
               aria-label="GitHub"
             >
               <svg
-                width="22"
-                height="22"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="currentColor"
               >
@@ -92,26 +104,20 @@ export default function Hero() {
               aria-label="LinkedIn"
             >
               <svg
-                width="22"
-                height="22"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="currentColor"
               >
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
               </svg>
             </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll hint */}
-      <div className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2">
-        <div className="flex flex-col items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-text-secondary">
-            {heroContent.scrollHint}
-          </span>
-          <div className="flex h-9 w-5 items-start justify-center rounded-full border border-white/20 p-1">
-            <div className="h-2 w-1 animate-bounce rounded-full bg-accent-cyan" />
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="font-mono text-xs text-text-secondary transition-colors hover:text-accent-cyan"
+            >
+              {siteConfig.email}
+            </a>
           </div>
         </div>
       </div>
