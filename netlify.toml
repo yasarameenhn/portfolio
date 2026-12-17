@@ -3,3 +3,9 @@
   base = "v2"
   command = "npm run build"
   publish = "dist"
+
+[build.environment]
+  # the Next.js runtime is installed on this site, and it fails the build when the
+  # publish directory is not a Next app. v2 is a static Vite build, so skip it.
+  # https://docs.netlify.com/build/frameworks/overview/ (static-only Next sites)
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
