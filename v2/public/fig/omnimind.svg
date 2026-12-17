@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,1 L7,4 L0,7" fill="none" stroke="#3A3E43" stroke-width="1"/>
+</marker>
+</defs>
+<style>
+text{font-family:"IBM Plex Mono",monospace;fill:#EDE9E0}
+.n{font-size:11px;letter-spacing:.08em;text-transform:uppercase;fill:#EDE9E0}
+.s{font-size:9.5px;letter-spacing:.04em;fill:#7B766D}
+.l{font-size:9px;letter-spacing:.14em;text-transform:uppercase;fill:#7B766D}
+</style>
+<rect x="0" y="0" width="720" height="400" fill="#0A0B0C"/>
+
+<text x="8" y="26" class="l" text-anchor="start">OmniMind · query path</text>
+<text x="712" y="26" class="l" text-anchor="end">LangChain · AgentExecutor</text>
+<rect x="8" y="168" width="96" height="46" fill="#111315" stroke="#2B2E32" stroke-width="1"/>
+<text x="20" y="195.0" class="n">Query</text>
+<rect x="150" y="148" width="192" height="86" fill="#111315" stroke="#E0A030" stroke-width="1"/>
+<text x="162" y="185.0" class="n">AgentExecutor</text>
+<text x="162" y="202.0" class="s">ReAct · LangChain</text>
+<rect x="150" y="52" width="192" height="50" fill="#111315" stroke="#2B2E32" stroke-width="1"/>
+<text x="162" y="71.0" class="n">gemini-2.5-flash</text>
+<text x="162" y="88.0" class="s">chat completion</text>
+<path d="M246,102 L246,148" fill="none" stroke="#3A3E43" stroke-width="1" marker-end="url(#ar)"/>
+<rect x="438" y="74" width="274" height="36" fill="#111315" stroke="#2B2E32" stroke-width="1"/>
+<text x="450" y="86.0" class="n">insurance_policy_search</text>
+<text x="450" y="103.0" class="s">Pinecone · k=4</text>
+<rect x="438" y="125" width="274" height="36" fill="#111315" stroke="#2B2E32" stroke-width="1"/>
+<text x="450" y="137.0" class="n">duckduckgo_search</text>
+<text x="450" y="154.0" class="s">web</text>
+<rect x="438" y="176" width="274" height="36" fill="#111315" stroke="#2B2E32" stroke-width="1"/>
+<text x="450" y="188.0" class="n">wikipedia</text>
+<text x="450" y="205.0" class="s">encyclopaedia</text>
+<rect x="438" y="227" width="274" height="36" fill="#111315" stroke="#2B2E32" stroke-width="1"/>
+<text x="450" y="239.0" class="n">arxiv</text>
+<text x="450" y="256.0" class="s">papers</text>
+<rect x="438" y="278" width="274" height="36" fill="#111315" stroke="#2B2E32" stroke-width="1"/>
+<text x="450" y="290.0" class="n">sql_chain</text>
+<text x="450" y="307.0" class="s">NL → SQL</text>
+<path d="M104,191 L150,191" fill="none" stroke="#3A3E43" stroke-width="1" marker-end="url(#ar)"/>
+<text x="112" y="184" class="l" text-anchor="start">asks</text>
+<path d="M342,191 Q392,191 438,92.0" fill="none" stroke="#3A3E43" stroke-width="1" marker-end="url(#ar)"/>
+<path d="M342,191 Q392,191 438,143.0" fill="none" stroke="#3A3E43" stroke-width="1" marker-end="url(#ar)"/>
+<path d="M342,191 Q392,191 438,194.0" fill="none" stroke="#3A3E43" stroke-width="1" marker-end="url(#ar)"/>
+<path d="M342,191 Q392,191 438,245.0" fill="none" stroke="#3A3E43" stroke-width="1" marker-end="url(#ar)"/>
+<path d="M342,191 Q392,191 438,296.0" fill="none" stroke="#3A3E43" stroke-width="1" marker-end="url(#ar)"/>
+<text x="360" y="232" class="l" text-anchor="middle">tool_calls</text>
+<path d="M575,110 L575,372" fill="none" stroke="#3A3E43" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M575,161 L575,372" fill="none" stroke="#3A3E43" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M575,212 L575,372" fill="none" stroke="#3A3E43" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M575,263 L575,372" fill="none" stroke="#3A3E43" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M575,314 L575,372" fill="none" stroke="#3A3E43" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M575,372 L246,372 L246,234" fill="none" stroke="#3A3E43" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+<text x="410" y="364" class="l" text-anchor="middle">observations</text>
+<rect x="8" y="300" width="150" height="46" fill="#111315" stroke="#2B2E32" stroke-width="1"/>
+<text x="20" y="327.0" class="n">Answer + cites</text>
+<path d="M150,212 L108,212 L108,300" fill="none" stroke="#3A3E43" stroke-width="1" marker-end="url(#ar)"/>
+<text x="116" y="264" class="l" text-anchor="start">returns</text>
+</svg>
