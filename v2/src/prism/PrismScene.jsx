@@ -401,8 +401,6 @@ export default function PrismScene({ staticMode, apertureTexture }) {
           </sprite>
         </group>
 
-        <Runner staticMode={staticMode} />
-
         <instancedMesh ref={motes} args={[undefined, undefined, MOTES]}>
           <sphereGeometry args={[0.022, 6, 5]} />
           <meshBasicMaterial
@@ -414,6 +412,10 @@ export default function PrismScene({ staticMode, apertureTexture }) {
           />
         </instancedMesh>
       </group>
+      {/* the visitor is not part of the graph: keeping him inside that group meant the
+          hard hide below the hero took him off screen with it, which is why he vanished
+          from every section past the first */}
+      <Runner staticMode={staticMode} />
     </>
   );
 }

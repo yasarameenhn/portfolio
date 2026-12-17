@@ -46,13 +46,13 @@ const LANE_SEL =
 // from the real layout on every check: as a section scrolls the band moves and he walks
 // with it. Where the page offers no clear band at all he steps out rather than sit on a
 // panel edge.
-const LANE_XS = [0.86, 0.8, 0.72, 0.62];
+const LANE_XS = [0.94, 0.9, 0.86, 0.8, 0.72];
 
 function pickLane(keep) {
   const W = window.innerWidth;
   const H = window.innerHeight;
-  const fw = 0.05 * W;
-  const fh = 0.115 * H;
+  const fw = 0.042 * W;
+  const fh = 0.105 * H;
   const boxes = [];
   for (const el of document.querySelectorAll(LANE_SEL)) {
     const b = el.getBoundingClientRect();
@@ -62,28 +62,40 @@ function pickLane(keep) {
     if (st.visibility === 'hidden' || +st.opacity === 0) continue;
     boxes.push(b);
   }
-  const PAD = 10;
-  const clear = (x, y) => {
+  const PAD = 8;
+  const hits = (x, y) => {
     const l = x * W - fw / 2;
     const r = x * W + fw / 2;
     const t = y * H - fh;
     const b = y * H;
+    let n = 0;
     for (const rc of boxes) {
-      if (l < rc.right + PAD && r > rc.left - PAD && t < rc.bottom + PAD && b > rc.top - PAD) return false;
+      if (l < rc.right + PAD && r > rc.left - PAD && t < rc.bottom + PAD && b > rc.top - PAD) n++;
     }
-    return true;
+    return n;
   };
-  if (keep && clear(keep.x, keep.y)) return keep;
+  if (keep && hits(keep.x, keep.y) === 0) return keep;
   let best = null;
   for (const x of LANE_XS) {
     for (let y = 0.99; y >= 0.42; y -= 0.02) {
-      if (clear(x, y)) {
+      if (hits(x, y) === 0) {
         if (!best || y > best.y) best = { x, y: +y.toFixed(3) };
         break;
       }
     }
   }
-  return best;
+  if (best) return best;
+  // some sections leave no fully clear band on the right: rather than step out of the
+  // page, stand where the overlap is smallest, low in the frame and as far right as the
+  // HUD allows, so he is always on screen
+  let fallback = null;
+  for (const x of LANE_XS) {
+    for (let y = 0.99; y >= 0.5; y -= 0.02) {
+      const n = hits(x, y);
+      if (!fallback || n < fallback.n) fallback = { x, y: +y.toFixed(3), n };
+    }
+  }
+  return fallback ? { x: fallback.x, y: fallback.y } : null;
 }
 
 const LEGS_P = LEGS.map((leg) => {
