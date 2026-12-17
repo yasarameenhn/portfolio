@@ -46,12 +46,12 @@ const LANE_SEL =
 // from the real layout on every check: as a section scrolls the band moves and he walks
 // with it. Where the page offers no clear band at all he steps out rather than sit on a
 // panel edge.
-const LANE_XS = [0.94, 0.9, 0.86, 0.8, 0.72];
+const LANE_XS = [0.955, 0.94, 0.9, 0.86, 0.8];
 
 function pickLane(keep) {
   const W = window.innerWidth;
   const H = window.innerHeight;
-  const fw = 0.042 * W;
+  const fw = 0.036 * W;
   const fh = 0.105 * H;
   const boxes = [];
   for (const el of document.querySelectorAll(LANE_SEL)) {
