@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Yasar Ameen H N",
-  role: "AI Engineer Intern",
+  role: "AI Engineer",
   company: "SaaviGenAI LLP",
   location: "Bengaluru, India",
   email: "yasarameenhnise2025@gmail.com",
@@ -21,7 +21,7 @@ export const navLinks = [
 export const heroContent = {
   availability: "Open to AI / ML engineering roles",
   heading: "Yasar Ameen H N",
-  roleLine: "AI Engineer Intern at SaaviGenAI LLP",
+  roleLine: "AI Engineer at SaaviGenAI LLP",
   description:
     "I build agentic AI systems and RAG pipelines with LangChain, LangGraph, FastAPI and React. OmniMind, my latest project, routes tools across agents, retrieves from Pinecone and ships behind a FastAPI backend with a React front end.",
   primaryCta: { label: "View Projects", href: "#projects" },
@@ -37,7 +37,7 @@ export const heroContent = {
 export const aboutContent = {
   label: "05 / ABOUT",
   heading: "About",
-  bio: "Information Science engineer (2025) based in Bengaluru. I build agentic AI systems, RAG pipelines and full-stack AI applications end to end: LangChain and LangGraph for orchestration, FastAPI and REST for the backend, React for the interface, Pinecone and other vector stores for retrieval. I am currently an AI Engineer Intern at SaaviGenAI LLP.",
+  bio: "Information Science engineer (2025) based in Bengaluru. I build agentic AI systems, RAG pipelines and full-stack AI applications end to end: LangChain and LangGraph for orchestration, FastAPI and REST for the backend, React for the interface, Pinecone and other vector stores for retrieval. I am currently an AI Engineer at SaaviGenAI LLP.",
   focusAreas: [
     "Agentic AI Systems",
     "RAG Pipelines",
@@ -146,7 +146,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "AI Engineer Intern",
+    role: "AI Engineer",
     company: "SaaviGenAI LLP · Bengaluru",
     period: "Aug 2026 – Present",
     current: true,
