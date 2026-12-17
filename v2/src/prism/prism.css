@@ -215,6 +215,10 @@ body::after {
   display: flex;
   align-items: center;
   padding: 120px 78px 90px;
+  /* the oversized decorative word behind the hero runs past the viewport and was
+     widening the document to 540px on a 390px phone, which zoomed the page out
+     and cut the HUD label at the right edge */
+  overflow-x: clip;
 }
 
 .hero-inner { max-width: 720px; position: relative; z-index: 2; }
