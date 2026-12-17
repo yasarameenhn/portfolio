@@ -23,16 +23,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "Portfolio of Yasar Ameen H N, an AI engineer in Bengaluru. AI Engineer Intern at SaaviGenAI LLP, building agentic AI systems and RAG pipelines with LangChain, LangGraph, FastAPI and React.";
+  "Portfolio of Yasar Ameen H N, an AI engineer in Bengaluru. AI Engineer at SaaviGenAI LLP, building agentic AI systems and RAG pipelines with LangChain, LangGraph, FastAPI and React.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yasar-ameen-portfolio.netlify.app"),
-  title: "Yasar Ameen H N · AI Engineer Intern, Bengaluru",
+  title: "Yasar Ameen H N · AI Engineer, Bengaluru",
   description,
   keywords: [
     "Yasar Ameen",
     "AI Engineer",
-    "AI Engineer Intern",
+    "AI Engineer",
     "Generative AI",
     "Agentic AI",
     "RAG",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Yasar Ameen H N" }],
   openGraph: {
-    title: "Yasar Ameen H N · AI Engineer Intern, Bengaluru",
+    title: "Yasar Ameen H N · AI Engineer, Bengaluru",
     description,
     type: "website",
     url: "https://yasar-ameen-portfolio.netlify.app",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Yasar Ameen H N · AI Engineer Intern, Bengaluru",
+    title: "Yasar Ameen H N · AI Engineer, Bengaluru",
     description,
   },
 };
@@ -60,7 +60,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: siteConfig.name,
-  jobTitle: "AI Engineer Intern",
+  jobTitle: "AI Engineer",
   worksFor: { "@type": "Organization", name: siteConfig.company },
   email: `mailto:${siteConfig.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
