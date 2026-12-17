@@ -1,19 +1,24 @@
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/jetbrains-mono';
+import './prism.css';
+
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Canvas, useThree } from '@react-three/fiber';
+import { MotionConfig } from 'framer-motion';
 import PrismScene from './PrismScene.jsx';
 import { texFromCanvas } from '../shared/tex.js';
 import {
+  Header,
+  Hero,
   Experience,
   Projects,
   Skills,
   Education,
   Contact,
 } from '../shared/Content.jsx';
-import { site, hero } from '../shared/content.js';
 import { scroll } from '../shared/scroll.js';
 import { startScroll, onFrame } from '../shared/engine.js';
-import { watchReveals } from '../shared/reveals.js';
 import { ROUTE_LEGS, legIndex } from './Runner.jsx';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,7 +34,7 @@ function buildAperture(img) {
   c.width = W;
   c.height = H;
   const x = c.getContext('2d');
-  x.fillStyle = '#06080b';
+  x.fillStyle = '#09090b';
   x.fillRect(0, 0, W, H);
   const pad = 12;
   const capH = 112;
@@ -45,11 +50,11 @@ function buildAperture(img) {
     }
     x.drawImage(img, pad + (iw - dw) / 2, pad + (ih - dh) / 2, dw, dh);
   }
-  x.fillStyle = '#ff4655';
-  x.font = '500 24px "IBM Plex Mono", monospace';
+  x.fillStyle = '#34c78b';
+  x.font = '500 24px "JetBrains Mono Variable", "JetBrains Mono", monospace';
   x.fillText('OMNIMIND  ·  RECORDED SESSION', pad + 8, H - capH + 38);
-  x.fillStyle = '#8c9aa5';
-  x.font = '400 21px "IBM Plex Mono", monospace';
+  x.fillStyle = '#a1a1aa';
+  x.font = '400 21px "JetBrains Mono Variable", "JetBrains Mono", monospace';
   x.fillText('replayed locally from the notebook, not a live demo', pad + 8, H - capH + 74);
   const t = texFromCanvas(c);
   t.anisotropy = 8;
@@ -63,89 +68,34 @@ function Hud() {
     return onFrame((p) => {
       document.documentElement.style.setProperty('--p', p.toFixed(4));
       const bar = document.querySelector('.topbar');
-      if (bar) bar.classList.toggle('solid', p > 0.045);
+      if (bar) bar.classList.toggle('solid', p > 0.035);
       const i = legIndex(p);
       if (i === current) return;
       current = i;
       if (routeRef.current) routeRef.current.textContent = ROUTE_LEGS[i];
     });
   }, []);
+
   return (
     <div className="hud" aria-hidden="true">
-      <span className="br tl" />
-      <span className="br tr" />
-      <span className="br bl" />
-      <span className="br br2" />
-      <div className="hud-frame" />
+      <div className="hud-rail" />
       <p className="hud-tag">
+        <span className="hud-tag-dot" />
         SYS.OMNIMIND // <span ref={routeRef}>QUERY IN</span>
       </p>
-      <div className="hud-rail" />
     </div>
   );
 }
 
-function Chrome() {
+function StageSkeleton() {
   return (
-    <header className="topbar">
-      <a className="mark" href="#top">
-        <span className="mark-dot" />
-        {site.name}
-      </a>
-      <nav className="nav">
-        <a href="#experience">01 Experience</a>
-        <a href="#projects">02 Projects</a>
-        <a href="#skills">03 Skills</a>
-        <a href="#education">04 Education</a>
-        <a href="#contact">05 Contact</a>
-      </nav>
-      <span className="corner">Bengaluru, IN</span>
-    </header>
-  );
-}
-
-function Hero() {
-  return (
-    <section id="top" className="hero">
-      <div className="hero-inner">
-        <p className="chip">
-          <span className="chip-dot" />
-          {site.availability}
-        </p>
-        <h1>
-          <span>Yasar Ameen</span>
-          <span>H N</span>
-        </h1>
-        <p className="role">{hero.roleLine}</p>
-        <p className="lede">{hero.description}</p>
-        <div className="cta">
-          <a className="btn" href="#projects">
-            View projects
-          </a>
-          <a className="btn ghost" href={site.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a className="btn ghost" href={site.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-        </div>
-        <dl className="facts">
-          {hero.facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
+    <div className="stage-skeleton" aria-hidden="true">
+      <div className="skel-card">
+        <div className="skel-line w-40" />
+        <div className="skel-orbit" />
+        <div className="skel-line w-64" />
       </div>
-      <p className="hero-word" aria-hidden="true">
-        Agentic systems
-      </p>
-      <p className="scroll-hint" aria-hidden="true">
-        <i />
-        Scroll to route
-      </p>
-    </section>
+    </div>
   );
 }
 
@@ -177,7 +127,7 @@ function App() {
   const [aperture, setAperture] = useState(null);
 
   useEffect(() => {
-    startScroll();
+    const stopScroll = startScroll();
     let fired = false;
     const go = () => {
       if (!fired) {
@@ -191,68 +141,43 @@ function App() {
     img.src = '/img/omnimind.png';
 
     const fonts = document.fonts;
-    if (fonts && fonts.load) {
-      Promise.all([
-        fonts.load('400 40px "Anton"'),
-        fonts.load('500 32px "IBM Plex Mono"'),
-        fonts.load('600 40px "Instrument Sans"'),
-        fonts.load('700 40px "Archivo"'),
-      ]).then(go, go);
+    if (fonts && fonts.ready) {
+      fonts.ready.then(go, go);
     } else {
       go();
     }
-    const t = setTimeout(go, 1500);
-    return () => clearTimeout(t);
-  }, []);
-
-  // reveals for everything below the hero: nothing arrives on a blank page
-  useEffect(() => {
-    const marked = [];
-    document.querySelectorAll('.sec, .sec-small').forEach((sec) => {
-      [...sec.children].forEach((child, i) => {
-        const list = child.matches('ol, ul, .missions, .loadout, .edu-strip, .m-stats')
-          ? [...child.children]
-          : [child];
-        list.forEach((el, k) => {
-          el.setAttribute('data-reveal', '');
-          el.style.setProperty('--i', String(Math.min(6, i + k)));
-          marked.push(el);
-        });
-      });
-    });
-    const stop = watchReveals(document);
+    const t = setTimeout(go, 1200);
     return () => {
-      stop();
-      marked.forEach((el) => {
-        el.removeAttribute('data-reveal');
-        el.style.removeProperty('--i');
-      });
+      clearTimeout(t);
+      stopScroll?.();
     };
   }, []);
 
   // phone: the hero frame is the only place the canvas appears
   useEffect(() => {
-    if (!narrow) return;
-    const hero = document.getElementById('top');
+    if (!narrow) return undefined;
+    const heroEl = document.getElementById('top');
     const stage = document.querySelector('.stage');
-    if (!hero || !stage || !('IntersectionObserver' in window)) return;
+    if (!heroEl || !stage || !('IntersectionObserver' in window)) return undefined;
     const io = new IntersectionObserver(
       ([e]) => {
         stage.style.display = e.isIntersecting ? '' : 'none';
       },
       { rootMargin: '-15% 0px -25% 0px' }
     );
-    io.observe(hero);
+    io.observe(heroEl);
     return () => io.disconnect();
   }, []);
 
+  const stageReady = Boolean(scene && aperture);
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div
-        className={`stage${scene && aperture ? ' ready' : ''}${staticMode ? ' static' : ''}`}
+        className={`stage${stageReady ? ' ready' : ''}${staticMode ? ' static' : ''}`}
         aria-hidden="true"
       >
-        {scene && aperture ? (
+        {stageReady ? (
           <Canvas
             dpr={[1, staticMode ? 1.25 : Math.min(1.5, window.devicePixelRatio || 1)]}
             gl={{ antialias: !staticMode, alpha: true, powerPreference: 'high-performance' }}
@@ -266,11 +191,13 @@ function App() {
             <FramePump enabled={!staticMode} />
             <PrismScene staticMode={staticMode} apertureTexture={aperture} />
           </Canvas>
-        ) : null}
+        ) : (
+          <StageSkeleton />
+        )}
       </div>
       <div className="scrim" aria-hidden="true" />
       <Hud />
-      <Chrome />
+      <Header />
       <main>
         <Hero />
         <Experience />
@@ -279,7 +206,7 @@ function App() {
         <Education />
         <Contact />
       </main>
-    </>
+    </MotionConfig>
   );
 }
 

@@ -41,7 +41,7 @@ const HERO_SWITCH = 0.086;
 const LANE_DIST = 6;
 const LANE_FRACTION = 0.098;
 const LANE_SEL =
-  'h1,h2,h3,p,li,a,button,.mission,.slot,.comms,.edu-row,.certs-line,.foot,.sec-label,.topbar,.hud-rail';
+  'h1,h2,h3,p,li,a,button,.exp-row,.project-lead,.project-card,.cap-row,.edu-item,.contact-split,.foot,.sec-label,.topbar,.hud-rail';
 // He stands in the lowest clear band on the right of the frame, and that band is found
 // from the real layout on every check: as a section scrolls the band moves and he walks
 // with it. Where the page offers no clear band at all he steps out rather than sit on a
@@ -190,7 +190,7 @@ export default function Runner({ staticMode }) {
     });
     // Rim as a view-dependent edge term, so it traces the silhouette and never fills the head.
     mat.onBeforeCompile = (shader) => {
-      shader.uniforms.rimColor = { value: new THREE.Color('#ff4655') };
+      shader.uniforms.rimColor = { value: new THREE.Color('#34c78b') };
       shader.uniforms.rimPower = { value: 2.1 };
       shader.uniforms.rimStrength = { value: 2.3 };
       mat.userData.shader = shader;
@@ -408,7 +408,7 @@ export default function Runner({ staticMode }) {
       {/* the route: a ghost of the whole line, and the part already walked */}
       <line ref={routeRef} geometry={ROUTE_GEO}>
         <lineBasicMaterial
-          color="#ff4655"
+          color="#34c78b"
           transparent
           opacity={0.1}
           blending={THREE.AdditiveBlending}
@@ -417,20 +417,20 @@ export default function Runner({ staticMode }) {
       </line>
       <line ref={inkRef} geometry={inkGeo}>
         <lineBasicMaterial
-          color="#ff4655"
+          color="#34c78b"
           transparent
           opacity={0.5}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />
       </line>
-      <pointLight ref={rimA} color="#ff4655" intensity={16} distance={3.2} decay={2} />
-      <pointLight ref={rimC} color="#8fd6ff" intensity={7} distance={2.6} decay={2} />
-      <pointLight ref={key} color="#ffb3b8" intensity={11} distance={3.4} decay={2} />
+      <pointLight ref={rimA} color="#34c78b" intensity={16} distance={3.2} decay={2} />
+      <pointLight ref={rimC} color="#a1a1aa" intensity={7} distance={2.6} decay={2} />
+      <pointLight ref={key} color="#d1fae5" intensity={11} distance={3.4} decay={2} />
       <sprite ref={rimB} position={[0, 0, -0.6]}>
         <spriteMaterial
           map={glow}
-          color="#ff4655"
+          color="#34c78b"
           transparent
           opacity={0.22}
           depthWrite={false}
