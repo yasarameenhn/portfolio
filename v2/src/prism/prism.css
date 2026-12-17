@@ -21,6 +21,7 @@
 * { box-sizing: border-box; }
 
 html {
+  scroll-padding-top: 72px;
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
@@ -172,9 +173,10 @@ body::after {
   border-bottom: 1px solid transparent;
 }
 .topbar.solid {
-  background: rgba(5, 7, 10, 0.97);
+  /* fully opaque: at 0.97 the heading scrolling underneath showed through as a blurred
+     smear, which reads as a clipped heading colliding with the nav */
+  background: #05070a;
   border-bottom-color: var(--line-soft);
-  backdrop-filter: blur(12px) saturate(1.1);
 }
 
 .mark {
