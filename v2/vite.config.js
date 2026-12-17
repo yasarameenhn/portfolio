@@ -6,6 +6,11 @@ const r = (p) => fileURLToPath(new URL(p, import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
+  css: {
+    postcss: {
+      plugins: [],
+    },
+  },
   server: { host: '127.0.0.1', port: 5175, strictPort: true },
   build: {
     rollupOptions: { input: { main: r('./index.html') } },

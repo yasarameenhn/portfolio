@@ -6,7 +6,7 @@ import { scroll, smoothstep } from '../shared/scroll.js';
 import Runner from './Runner.jsx';
 
 // five tools, fanned to the right of the object
-const ACCENT = '#ff4655';
+const ACCENT = '#34c78b';
 const TOOLS = [
   { id: 'sql', label: '01 NL→SQL', tint: ACCENT, pos: [0.98, -1.69, -0.4] },
   { id: 'policy', label: '02 POLICY', tint: ACCENT, pos: [1.69, -0.98, -0.22] },
@@ -80,7 +80,7 @@ export default function PrismScene({ staticMode, apertureTexture }) {
   );
 
   const queryLabel = useMemo(
-    () => labelTexture('00 QUERY', { size: 30, track: 5, color: '#ff9aa2', pad: 16 }),
+    () => labelTexture('00 QUERY', { size: 30, track: 5, color: '#6ee7b7', pad: 16 }),
     []
   );
   const split = useMemo(() => TOOLS.map((t) => seg([0, 0, 0], t.pos, 0.017)), []);
@@ -256,9 +256,9 @@ export default function PrismScene({ staticMode, apertureTexture }) {
 
   return (
     <>
-      <fogExp2 attach="fog" args={['#05070a', 0.03]} />
+      <fogExp2 attach="fog" args={['#09090b', 0.03]} />
       <gridHelper
-        args={[64, 64, '#ff4655', '#243040']}
+        args={[64, 64, '#34c78b', '#27272a']}
         position={[0, -1.42, 0.6]}
         ref={(g) => {
           // two ref props used to sit on this element, so the second one won and gridRef
@@ -273,16 +273,16 @@ export default function PrismScene({ staticMode, apertureTexture }) {
         }}
       />
       <ambientLight intensity={0.42} />
-      <directionalLight position={[4, 5, 6]} intensity={1.2} color="#dfe6ee" />
-      <directionalLight position={[-6, -2, -4]} intensity={0.55} color="#ff4655" />
+      <directionalLight position={[4, 5, 6]} intensity={1.2} color="#e4e4e7" />
+      <directionalLight position={[-6, -2, -4]} intensity={0.55} color="#34c78b" />
 
       <group ref={group}>
         <mesh>
           <octahedronGeometry args={[0.72, 0]} />
           <meshStandardMaterial
-            color="#0a0d11"
-            emissive="#2a0d14"
-            emissiveIntensity={1.5}
+            color="#111114"
+            emissive="#0f2e22"
+            emissiveIntensity={1.2}
             roughness={0.45}
             metalness={0.55}
             flatShading
@@ -295,9 +295,9 @@ export default function PrismScene({ staticMode, apertureTexture }) {
         <sprite scale={[0.95, 0.95, 1]}>
           <spriteMaterial
             map={glow}
-            color="#ffd2d6"
+            color="#a7f3d0"
             transparent
-            opacity={0.75}
+            opacity={0.7}
             depthTest={false}
             blending={THREE.AdditiveBlending}
             depthWrite={false}
@@ -307,7 +307,7 @@ export default function PrismScene({ staticMode, apertureTexture }) {
         <mesh geometry={query.geo} position={query.from.toArray()} quaternion={query.q.toArray()}>
           <meshBasicMaterial
             ref={queryRef}
-            color="#ff4655"
+            color="#34c78b"
             transparent
             opacity={0.8}
             blending={THREE.AdditiveBlending}
@@ -318,7 +318,7 @@ export default function PrismScene({ staticMode, apertureTexture }) {
         <group position={QUERY_FROM}>
           <mesh>
             <octahedronGeometry args={[0.085, 0]} />
-            <meshBasicMaterial color="#ff4655" />
+            <meshBasicMaterial color="#34c78b" />
           </mesh>
           <sprite position={[-0.16, -0.3, 0]} scale={[0.12 * queryLabel.aspect, 0.12, 1]}>
             <spriteMaterial map={queryLabel.texture} transparent opacity={0.9} depthWrite={false} />
@@ -392,9 +392,9 @@ export default function PrismScene({ staticMode, apertureTexture }) {
           <sprite ref={apertureGlow} scale={[2.8, 2.2, 1]} position={[0, 0, -0.3]}>
             <spriteMaterial
               map={glow}
-              color="#ff4655"
+              color="#34c78b"
               transparent
-              opacity={0.3}
+              opacity={0.28}
               blending={THREE.AdditiveBlending}
               depthWrite={false}
             />
@@ -404,7 +404,7 @@ export default function PrismScene({ staticMode, apertureTexture }) {
         <instancedMesh ref={motes} args={[undefined, undefined, MOTES]}>
           <sphereGeometry args={[0.022, 6, 5]} />
           <meshBasicMaterial
-            color="#ffd9dd"
+            color="#a7f3d0"
             transparent
             opacity={0.7}
             blending={THREE.AdditiveBlending}

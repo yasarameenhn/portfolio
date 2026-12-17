@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
-export const MONO = '"IBM Plex Mono", ui-monospace, monospace';
-export const SANS = '"Instrument Sans", "Archivo", system-ui, sans-serif';
-export const GROT = '"Archivo", "Instrument Sans", system-ui, sans-serif';
+export const MONO = '"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace';
+export const SANS = '"Outfit Variable", "Outfit", system-ui, sans-serif';
+export const GROT = '"Outfit Variable", "Outfit", system-ui, sans-serif';
 
 function cvs(w, h) {
   const c = document.createElement('canvas');
